@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-acte: "EB Garamond", serif;
+  
+ --color-app-bg: #1e293b;    /* Gris ardoise foncé */
+  --color-paper: #f8f5f0;     
+  --color-toolbar: #334155;   /* Gris ardoise moyen */
+}
+
+/* Scrollbar personnalisée pour le tableau */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 10px;
+}
+/* Ta structure originale */
+.acte-content-wrapper { display: flex; width: 100%; }
+.marge { width: 30%; border-right: 1px solid #e2e8f0; padding-right: 1.5rem; }
+.main-content { width: 70%; padding-left: 2.5rem; }
+
+@media print {
+  .bg-app-bg { background: white !important; }
+  .shadow-2xl { box-shadow: none !important; }
+}

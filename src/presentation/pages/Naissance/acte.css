@@ -1,0 +1,186 @@
+/* ======================================================= */
+/* 1. Styles généraux du document et de la page d'impression */
+/* ======================================================= */
+
+/* Utiliser une police neutre et sérieuse, souvent Times New Roman pour les documents officiels */
+body, .acte {
+    font-family: 'Times New Roman', serif;
+    line-height: 1.5;
+    color: #000;
+}
+
+/* Conteneur principal de l'acte (simule la feuille de papier) */
+.acte {
+    /* Largeur et Hauteur pour simuler l'A4, avec une bordure */
+    width: 210mm; /* Largeur A4 */
+    min-height: 297mm; /* Hauteur A4 */
+    border: 1px solid #000;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Ombre légère pour l'affichage écran */
+    margin: auto; /* Centrer sur l'écran */
+    padding: 30px; /* Marge intérieure autour du contenu */
+}
+
+/* Réinitialiser les marges et paddings par défaut de Bootstrap pour l'impression */
+.card, .card-body {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ======================================================= */
+/* 2. Structure en Deux Colonnes */
+/* ======================================================= */
+
+.acte-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Assurer que les colonnes commencent au même niveau */
+    width: 100%;
+}
+
+/* --- Colonne de Gauche (Marge) --- */
+.marge {
+    /* Laisser environ un tiers de la largeur pour la marge */
+    flex: 0 0 32%; 
+    padding-right: 20px;
+    text-align: center;
+    height: 100%; /* Important pour que la marge s'étende */
+}
+
+.marge .img-armoirie img {
+    width: 80px; /* Ajuster la taille des armoiries */
+    height: auto;
+    margin-bottom: 25px;
+}
+
+/* Style spécifique pour la classe top-border (ex: Fab number) */
+.marge .top-border {
+    border-top: 1px solid #000;
+    padding-top: 5px;
+    margin-top: 15px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+/* --- Colonne de Droite (Contenu Principal) --- */
+.main-content {
+    /* Le reste de l'espace */
+    flex: 0 0 65%; 
+    padding-left: 20px;
+}
+
+/* ======================================================= */
+/* 3. Typographie et Contenu */
+/* ======================================================= */
+
+/* Entête Malgache (REPOBLIKAN'I MADAGASIKARA) */
+.acte-title {
+    text-align: center;
+    margin: 0; 
+    padding: 0;
+}
+.acte-title:first-child {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+.acte-title:last-child {
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.img-saina img {
+    width: 120px; 
+    height: auto;
+    margin-bottom: 10px;
+}
+
+/* Contenu Principal de l'Acte */
+.acte-text-content {
+    text-align: justify;
+    line-height: 1.6; /* L'espacement des lignes est crucial pour la lisibilité officielle */
+    font-size: 1em; /* Taille de base */
+}
+
+/* Style de paragraphe classique pour l'acte (avec alinéa) */
+.paragraphe {
+    text-indent: 2em; /* Alinéa de la première ligne */
+    margin-bottom: 1.2em;
+}
+
+/* Signature et Mentions */
+.text-center {
+    text-align: center;
+}
+
+/* SORATRA AN-TSISINY */
+.underline {
+    text-decoration: underline;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.text-ident { 
+    text-indent: 2em; /* Alinéa pour les mentions */
+    margin-bottom: 0.5em;
+    font-size: 0.95em;
+}
+
+/* Pieds de page (Officier d'État Civil) */
+.officier { 
+    text-align: right;
+    margin-top: 50px;
+    font-weight: bold;
+}
+
+/* ======================================================= */
+/* 4. Media Query pour l'Impression (CORRECTION FINALE) */
+/* ======================================================= */
+
+@media print {
+    /* 1. 🛑 MASQUER TOUT PAR DÉFAUT (sauf le body pour qu'il ne soit pas vide) */
+    body * {
+        visibility: hidden; /* Cacher tout ce qui est dans le corps */
+        /* display: none !important; peut être trop agressif, on commence par visibility */
+    }
+
+    /* 2. 🛑 RENDRE VISIBLE SEUL LE CONTENEUR DE L'ACTE ET SES ENFANTS */
+    .acte, 
+    .acte * {
+        visibility: visible; /* Rendre l'acte et son contenu visibles */
+        z-index: 9999; /* S'assurer qu'il est au-dessus de tout le reste */
+        position: relative;
+    }
+    
+    /* 3. 🛑 POSITIONNER L'ACTE AU DÉBUT DE LA PAGE IMPRIMÉE */
+    .acte {
+        /* L'acte est positionné absolument pour ignorer toute la structure HTML masquée */
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important; 
+        
+        width: 210mm; /* Utiliser la taille A4 */
+        min-height: 297mm; 
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .signature {
+        visibility: hidden !important; /* Cacher la signature lors de l'impression */
+        display: none !important;
+    }
+    
+    /* 4. Cacher les éléments de contrôle (boutons Imprimer, Modifier, Taille) */
+    .d-flex.my-3 {
+        display: none !important;
+    }
+
+    /* 5. Réajuster le conteneur des deux colonnes */
+    .acte-content-wrapper {
+        padding: 30px !important; /* Réappliquer le padding intérieur pour les marges */
+    }
+}
